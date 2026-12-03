@@ -71,6 +71,20 @@ Tested against vendor test environment: not yet.
 The unit tests run the plugin against a local stub of the PayU API. Before the first live use, run through the
 assumptions listed above and in the operator guide on a PayU test account.
 
+## Marketplace listing
+
+The cover and three screenshots are in `screenshots/` (1600 by 1000, WebP) and ship in the package; their editable SVG
+sources are in `design/`. They are mockups of this plugin's own screens with generic example data only.
+
+## Brand assets
+
+The plugin icon, the cover and the screenshots show the official PayU logo, unaltered: the file that corporate.payu.com, the website of PayU, serves as its own logo
+(`https://corporate.payu.com/wp-content/themes/global-website/assets/img/PAYU_dark_green.svg`). The logo was taken from that file. The icon is that file with only `role="img"`, a `<title>` added to the root. The design
+sources in `design/` use its path data character for character inside a group whose `transform` only sets position
+and size, and the cover and the screenshots are rendered from them at 1600 by 1000. `BrandAssetsTests` pins the path
+data. The PayU name and logo belong to PayU and are used here only to identify the service this plugin connects
+to; they are not licensed under this repository's license.
+
 ## Development
 
 Rules for changing this repository are in [rules/](rules/README.md). Build and test in a container with the
