@@ -1,0 +1,61 @@
+{
+  "manifestVersion": 2,
+  "id": "payu",
+  "name": "PayU",
+  "version": "1.0.0",
+  "author": "Innovayse",
+  "description": "Accept payments through the PayU hosted checkout (PayU India).",
+  "type": "Payment",
+  "category": "Payments",
+  "color": "#a6c307",
+  "entryPoint": "Innovayse.Plugins.PayU.PayUPaymentPlugin",
+  "sdkVersion": "1.0",
+  "sdkPackageVersion": "3.19.0",
+  "minHostVersion": "0.12.0",
+  "license": "Proprietary",
+  "permissions": [],
+  "documentationUrl": "https://github.com/innovayse/hostpanel-payu#readme",
+  "supportUrl": "https://github.com/innovayse/hostpanel-payu/issues",
+  "capabilities": ["endpoints"],
+  "tags": ["payments", "india", "payu"],
+  "settings": [
+    { "key": "merchantKey", "label": "settings.merchantKey", "type": "secret", "required": true },
+    { "key": "salt", "label": "settings.salt", "type": "secret", "required": true },
+    {
+      "key": "region",
+      "label": "settings.region",
+      "type": "select",
+      "required": true,
+      "default": "india",
+      "options": [ { "value": "india", "label": "settings.region.india" } ]
+    },
+    {
+      "key": "environment",
+      "label": "settings.environment",
+      "type": "select",
+      "required": true,
+      "default": "test",
+      "options": [
+        { "value": "test", "label": "settings.environment.test" },
+        { "value": "live", "label": "settings.environment.live" }
+      ]
+    }
+  ],
+  "api": {
+    "callbacks": [
+      { "method": "Post", "path": "/return", "rateLimit": "Strict" },
+      { "method": "Post", "path": "/webhook", "rateLimit": "Strict" }
+    ]
+  },
+  "locales": {
+    "en": {
+      "settings.merchantKey": "Merchant key",
+      "settings.salt": "Merchant salt",
+      "settings.region": "Region",
+      "settings.region.india": "India (PayU Hub, INR)",
+      "settings.environment": "Environment",
+      "settings.environment.test": "Test (test.payu.in)",
+      "settings.environment.live": "Live"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- The target of the SDK package. A host on a newer runtime loads it as it is. -->
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Innovayse.Plugins.PayU</AssemblyName>
+    <RootNamespace>Innovayse.Plugins.PayU</RootNamespace>
+
+    <!-- Must equal "version" in plugin.json and the release tag (v1.0.0). -->
+    <Version>1.0.0</Version>
+
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 3.19.0 (pinned in Directory.Packages.props): PluginMoney, PaymentInstruction.CallbackBaseUrl and
+         IPluginHostPaymentApi (all since 3.11.0), PaymentInstruction.Currency, RefundInstruction.Currency and
+         IPaymentRefundStatePlugin (since 3.19.0). ExcludeAssets="runtime" keeps the SDK out of the plugin output: the host
+         already loads it, and a second copy breaks every cast. -->
+    <PackageReference Include="Hostpanel.Sdk" ExcludeAssets="runtime" />
+    <!-- IHttpClientFactory; the host registers it and provides the assembly at run time. -->
+    <PackageReference Include="Microsoft.Extensions.Http" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="plugin.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Innovayse.Plugins.PayU.Tests" />
+  </ItemGroup>
+
+</Project>
