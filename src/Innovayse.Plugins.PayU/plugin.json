@@ -7,6 +7,7 @@
   "description": "Accept payments through the PayU hosted checkout (PayU India).",
   "type": "Payment",
   "category": "Payments",
+  "icon": "assets/icon.svg",
   "color": "#a6c307",
   "entryPoint": "Innovayse.Plugins.PayU.PayUPaymentPlugin",
   "sdkVersion": "1.0",
